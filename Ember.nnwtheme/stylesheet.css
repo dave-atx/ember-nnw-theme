@@ -202,7 +202,11 @@ body .header a:link, .header a:visited {
 	color: var(--article-date-color);
 }
 
+/* Only untitled articles get this class. NetNewsWire 7.4 hides their empty
+   .articleTitle (core.css), so the dateline keeps the title's gap itself; on
+   older releases the two margins collapse into one. */
 .articleDatelineTitle {
+	margin-top: 22px;
 	margin-bottom: 5px;
 	font-weight: 700;
 	font-variant-caps: all-small-caps;
