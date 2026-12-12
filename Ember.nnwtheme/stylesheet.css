@@ -296,6 +296,10 @@ body .header a:link, .header a:visited {
 	initial-letter: 2;
 	font-weight: 800;
 	margin-inline-end: 0.3em; /* the body text's em, not the cap's */
+	/* WebKit already places the cap as a float; saying so stops it taking
+	   the underline of a link it opens (iOS underlines body links), which
+	   text-decoration: none can't cancel on a child. */
+	float: inline-start;
 	color: var(--ember-accent);
 	hyphens: none;
 }
