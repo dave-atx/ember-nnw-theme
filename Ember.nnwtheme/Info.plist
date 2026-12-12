@@ -11,9 +11,9 @@
 	<key>CreatorName</key>
 	<string>Dave Marquard</string>
 	<key>Version</key>
-	<integer>25</integer>
+	<integer>26</integer>
 	<key>CFBundleShortVersionString</key>
-	<string>2.18</string>
+	<string>2.19</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2026 Dave Marquard</string>
 </dict>

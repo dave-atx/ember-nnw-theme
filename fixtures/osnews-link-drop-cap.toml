@@ -1,0 +1,29 @@
+# OSNews (Thom Holwerda), from its RSS feed, 2026-12-12: the opening paragraph
+# starts with a link, so the drop cap sits inside an underlined <a>; on iPhone and
+# iPad, where body links are underlined, the underline must not cut through the
+# cap (dave-atx/ember-nnw-theme#10). "he future" is the feed's own typo.
+# Preview with: npx nnw-theme@2 render osnews-link-drop-cap
+
+byline = 'Thom Holwerda'
+date_long = 'December 9, 2026'
+date_medium = 'Dec 9, 2026'
+date_short = '12/9/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 9, 2026 at 3:54:11 PM'
+datetime_medium = 'Dec 9, 2026 at 3:54 PM'
+datetime_short = '12/9/26, 3:54 PM'
+feed_link = 'https://www.osnews.com/'
+feed_link_title = 'OSnews'
+preferred_link = 'https://www.osnews.com/story/146566/redox-gets-wayland-support/'
+text_size_class = 'largeText'
+time_long = '3:54:11 PM CST'
+time_medium = '3:54:11 PM'
+time_short = '3:54 PM'
+title = 'Redox gets Wayland support'
+body = '''
+<p class="wp-block-paragraph"><a href="https://www.redox-os.org/news/this-month-261130/">Another monthly report from Redox</a>, and once <a href="https://www.osnews.com/story/146399/redox-gets-go-gimp-and-more/">again</a> they backdated their blog post, to 30 November. Anyway, this past month was a busy one for the Rust-based general purpose operating system, bringing Wayland support to Orbital, Redox&#8217; desktop environment, allowing for Wayland applications to run alongside Orbital applications on the same display server. For now, this is limited to GTK 3, but will obviously expand to cover more toolkits in he future.</p>
+
+
+
+<p class="wp-block-paragraph">There&#8217;s also improved handling of out-of-memory situations, various kernel deadlock fixes, POSIX <code>poll</code> performance improvements, and much more. Tor is now also available on Redox, thanks to a port of <a href="https://gitlab.torproject.org/tpo/core/arti">Arti</a>, and package management was improved in several ways, including the ability for ongoing transactions to recover from interruptions. Of course, there&#8217;s also the usual long list of kernel, driver, and relibc fixes and changes.</p>
+'''
