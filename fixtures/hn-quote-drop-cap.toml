@@ -1,0 +1,23 @@
+# A Hacker News comment (through Miniflux, 2026-12) that opens with a quotation
+# mark: the mark hangs in the margin at the text's size, beside a cap on the letter.
+# Preview with: npx nnw-theme@2 render hn-quote-drop-cap
+
+byline = 'itkovian_'
+date_long = 'December 2, 2026'
+date_medium = 'Dec 2, 2026'
+date_short = '12/2/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 2, 2026 at 1:28:53 PM'
+datetime_medium = 'Dec 2, 2026 at 1:28 PM'
+datetime_short = '12/2/26, 1:28 PM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=50736510'
+text_size_class = 'largeText'
+time_long = '1:28:53 PM PST'
+time_medium = '1:28:53 PM'
+time_short = '1:28 PM'
+title = '''New comment by itkovian_ in "Anthropic and OpenAI should release their secret internal models"'''
+body = '''
+<p>“So you should really think of these companies as RSI companies that happen to be serving users on the way. And there will come a time when the benefits of serving users are no longer necessary to continue doing RSI.”</p><p>Incredibly well phrased. Of all the risks about AI I think this is most underdiscussed - massive power asymmetry between model builders and the rest of society. The dynamics here have heavy heavy feedback loops- by the time it’s a clear problem it’s far too late to prevent.</p>
+'''

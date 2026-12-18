@@ -1,0 +1,38 @@
+# Daring Fireball (through Miniflux, 2026-11-16) opens on a source's name, "Variety:",
+# alone on its line: too short for a two-line drop cap, so the article gets none.
+# Preview with: npx nnw-theme@2 render df-one-line-opener
+
+byline = 'John Gruber'
+date_long = 'November 16, 2026'
+date_medium = 'Nov 16, 2026'
+date_short = '11/16/26'
+dateline_style = 'articleDateline'
+datetime_long = 'November 16, 2026 at 7:36:52 AM'
+datetime_medium = 'Nov 16, 2026 at 7:36 AM'
+datetime_short = '11/16/26, 7:36 AM'
+feed_link = 'https://daringfireball.net/'
+feed_link_title = 'Daring Fireball'
+preferred_link = 'https://daringfireball.net/linked/2026/11/16/pattinson-robert-pattinson'
+text_size_class = 'largeText'
+time_long = '7:36:52 AM PST'
+time_medium = '7:36:52 AM'
+time_short = '7:36 AM'
+title = '''Robert Pattinson Is the Next James Bond'''
+body = '''
+<p>Variety:</p>
+
+<blockquote>
+  <p>It’s Pattinson, Robert Pattinson.</p>
+
+<p>The “Batman” and “Odyssey” star has officially been cast as the
+next James Bond, ending months of rabid speculation about which
+young actor Amazon MGM and director Denis Villeneuve would hand
+the keys to the Aston Martin.</p>
+</blockquote>
+
+<p>Solid choice. I endorse. Let’s not cock it up, Villeneuve.</p>
+
+<p><a href="https://www.bbc.com/news/live/ckg5j69ndv2vt" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">BBC News has full court press coverage</a>.</p>
+
+<p><em>Link: <strong><a href="https://variety.com/2026/film/global/robert-pattinson-new-james-bond-007-1236946655/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">variety.com/2026/film/global/robert-pattinson-new-james…</a></strong></em></p>
+'''

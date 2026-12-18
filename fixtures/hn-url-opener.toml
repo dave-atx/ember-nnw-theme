@@ -1,0 +1,23 @@
+# A Hacker News comment (through Miniflux, 2026-11-08) that opens with a web address:
+# no drop cap on its "h".
+# Preview with: npx nnw-theme@2 render hn-url-opener
+
+byline = 'pelican0'
+date_long = 'November 8, 2026'
+date_medium = 'Nov 8, 2026'
+date_short = '11/8/26'
+dateline_style = 'articleDateline'
+datetime_long = 'November 8, 2026 at 12:45:23 PM'
+datetime_medium = 'Nov 8, 2026 at 12:45 PM'
+datetime_short = '11/8/26, 12:45 PM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=50417020'
+text_size_class = 'largeText'
+time_long = '12:45:23 PM PST'
+time_medium = '12:45:23 PM'
+time_short = '12:45 PM'
+title = '''New comment by pelican0 in "Goldman Sachs is pulling Claude Code from its bankers and traders"'''
+body = '''
+<p><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/</a> for anyone wondering.</p>
+'''
