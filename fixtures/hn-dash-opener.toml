@@ -1,0 +1,23 @@
+# A Hacker News comment (through Miniflux, 2026-11-06) that opens with a typed dash
+# list: no drop cap on "- F".
+# Preview with: npx nnw-theme@2 render hn-dash-opener
+
+byline = 'paxy'
+date_long = 'November 6, 2026'
+date_medium = 'Nov 6, 2026'
+date_short = '11/6/26'
+dateline_style = 'articleDateline'
+datetime_long = 'November 6, 2026 at 7:13:23 AM'
+datetime_medium = 'Nov 6, 2026 at 7:13 AM'
+datetime_short = '11/6/26, 7:13 AM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=50393307'
+text_size_class = 'largeText'
+time_long = '7:13:23 AM PST'
+time_medium = '7:13:23 AM'
+time_short = '7:13 AM'
+title = '''New comment by paxy in "Tesla to wind down Cybertruck production"'''
+body = '''
+<p>- Federal EV tax credits are over.</p><p>- The emissions credit market (where Tesla made most of its money) is dead due to lowered standards.</p><p>- Manufacturing costs haven&#39;t come down.</p><p>- EV sales share in the US is down to 6% (and falling every quarter).</p><p>- Chinese EVs are dominating every market outside the US.</p><p>- All the overhyped moonshots (sub-$30K car, unsupervised autopilot, autonomous robots) are nowhere to be seen.</p><p>It&#39;s hard to see where Tesla goes from here as a company. The stock is still surviving on Elon hype but has been stagnant for 5 years. The day he gets bored and decides to resign to focus on SpaceX full time the company is basically done.</p>
+'''

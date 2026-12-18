@@ -1,0 +1,24 @@
+# Made up: an opening abbreviation. The drop cap is the "U" of "U.S." alone, and the
+# period after it stays with the body text.
+# Preview with: npx nnw-theme@2 render initials-drop-cap
+
+byline = 'Ember'
+date_long = 'December 18, 2026'
+date_medium = 'Dec 18, 2026'
+date_short = '12/18/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 18, 2026 at 9:00:00 AM'
+datetime_medium = 'Dec 18, 2026 at 9:00 AM'
+datetime_short = '12/18/26, 9:00 AM'
+feed_link = 'https://ember.marquard.org/'
+feed_link_title = 'Ember Fixtures'
+preferred_link = 'https://ember.marquard.org/'
+text_size_class = 'largeText'
+time_long = '9:00:00 AM PST'
+time_medium = '9:00:00 AM'
+time_short = '9:00 AM'
+title = '''An Opening Abbreviation'''
+body = '''
+<p>U.S. weather stations have kept daily records since the nineteenth century, many of them written by volunteers who walked out to the same wooden box every morning and copied down what the thermometer said.</p>
+<p>The boxes are mostly gone. The habit of checking at the same hour is not.</p>
+'''

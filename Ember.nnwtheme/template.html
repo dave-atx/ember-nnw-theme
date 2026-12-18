@@ -81,8 +81,9 @@ enclosures: Audio and video players and images from the article's enclosures.
 	Miniflux strips its class; then set any trailing "Credit: …" or "Source: …" apart
 	as span.ember-credit. Floated images are skipped: text beside them is copy.
 	Then mark an opening aside in parentheses p.ember-aside for the drop cap, and an
-	opening paragraph that starts with a symbol p.ember-uncapped to go without, and
-	keep the apostrophe of an opening contraction ("I'm") out of the cap. Last,
+	opening paragraph that doesn't start with a letter, or fits on one line,
+	p.ember-uncapped to go without. Hang an opening quotation mark beside the cap as
+	span.ember-cap-quote, and keep punctuation after the letter ("I'm") out of it. Last,
 	mark a WordPress feed's "appeared first on" line p.ember-feed-credit to hide it,
 	and size a WordPress embed's card, hiding its plain link, once the card loads.
 -->
@@ -150,9 +151,51 @@ enclosures: Audio and video players and images from the article's enclosures.
 		}
 		return false;
 	};
-	// The paragraph that does start the article can open with a symbol ("℅ Automattic
-	// Design:", "→", "$1,999"), which a cap would blow up into a stray glyph. Mark it
-	// p.ember-uncapped: the article gets no cap, as when it opens with a heading.
+	// The first text in the paragraph that isn't blank, outside a hung mark.
+	const firstText = paragraph => {
+		const texts = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+		while (texts.nextNode()) {
+			const node = texts.currentNode;
+			if (node.data.trim() && !node.parentNode.matches(".ember-cap-quote")) return node;
+		}
+	};
+	// ::first-letter takes an opening quotation mark at the cap's size. Wrap the mark, so
+	// the stylesheet can hang it in the margin at the text's size, as Bringhurst does
+	// (The Elements of Typographic Style, 4.1.5).
+	const hangQuote = paragraph => {
+		const text = firstText(paragraph);
+		const mark = text.data.match(/^\s*(?:["'\p{Pi}\p{Pf}„‚]\s*)+/u);
+		if (!mark) return;
+		text.splitText(mark[0].length);
+		const quote = document.createElement("span");
+		quote.className = "ember-cap-quote";
+		text.replaceWith(quote);
+		quote.append(text);
+		// WebKit finds no first letter if an element follows the mark (“<em>So</em>), so
+		// put the mark right before the letter's own text.
+		firstText(paragraph).before(quote);
+	};
+	// ::first-letter takes the punctuation after the letter too, so "I'm" would cap "I'"
+	// and "U.S." would cap "U.". It stops at the end of a text node: split the node after
+	// the letter.
+	const trimCap = paragraph => {
+		const text = firstText(paragraph);
+		const letter = text?.data.match(/^[\p{P}\s]*\p{L}\p{M}*(?=\s*\p{P})/u);
+		if (letter) text.splitText(letter[0].length);
+	};
+	// A two-line cap towers over an opener of one line ("Jason Snell:"). Measure without
+	// the cap, again whenever the column changes width.
+	const uncapOneLine = paragraph => {
+		paragraph.classList.add("ember-uncapped");
+		const lines = paragraph.clientHeight / parseFloat(getComputedStyle(paragraph).lineHeight);
+		paragraph.classList.toggle("ember-uncapped", lines < 1.75);
+	};
+	// The paragraph that does start the article gets a cap only if it opens with a
+	// letter, quotation marks and brackets aside. A cap would blow a symbol ("℅", "→"),
+	// dash, or ellipsis up into a stray glyph, and split a number ("25 years") or a web
+	// address. Mark it p.ember-uncapped: the article gets no cap, as when it opens with
+	// a heading.
+	const opensWithLetter = /^[\p{Ps}\p{Pi}\p{Pf}"'¿¡\s]*(?!https?:|www\.)\p{L}/iu;
 	for (const paragraph of article.querySelectorAll(":scope > p")) {
 		if (paragraph.matches(":empty, .ember-caption, .wp-caption-text")) continue;
 		const text = squash(paragraph.textContent);
@@ -160,13 +203,16 @@ enclosures: Audio and video players and images from the article's enclosures.
 			paragraph.classList.add("ember-aside");
 			continue;
 		}
-		if (/^[\p{P}\s]*[^\p{L}\p{N}\p{P}\s]/u.test(text)) paragraph.classList.add("ember-uncapped");
-		// ::first-letter takes the punctuation after the letter too, so "I'm" would cap
-		// "I'". It stops at the end of a text node: split the node after the letter.
-		const texts = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
-		while (texts.nextNode() && !texts.currentNode.data.trim());
-		const letter = texts.currentNode.data?.match(/^[\p{P}\s]*\p{L}\p{M}*(?=['’]\p{L})/u);
-		if (letter) texts.currentNode.splitText(letter[0].length);
+		if (!text) break;
+		if (!opensWithLetter.test(text)) paragraph.classList.add("ember-uncapped");
+		// Only a paragraph the stylesheet caps is display: flow-root, bar one after a
+		// floated figure, where a hung mark would land on the figure.
+		else if (getComputedStyle(paragraph).display === "flow-root") {
+			hangQuote(paragraph);
+			uncapOneLine(paragraph);
+			window.addEventListener("resize", () => uncapOneLine(paragraph));
+		}
+		trimCap(paragraph);
 		break;
 	}
 

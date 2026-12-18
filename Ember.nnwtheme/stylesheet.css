@@ -283,8 +283,9 @@ body .header a:link, .header a:visited {
    cap. The template marks a loose caption .ember-caption, so with Article
    JavaScript off a caption only it recognizes can take the cap. It marks an
    opening aside in parentheses .ember-aside the same way: a cap on it reads "(I".
-   An opening paragraph that starts with a symbol, .ember-uncapped ("℅ …"), gets
-   no cap, and the cap doesn't move on to the next paragraph.
+   An opening paragraph that starts with anything but a letter ("℅ …", "25 years"),
+   or fits on one line, is .ember-uncapped: it gets no cap, and the cap doesn't
+   move on to the next paragraph.
 
    An article that opens with text in another block (podcast show notes that
    start with a list, a heading, a quote) gets no cap: its first paragraph is
@@ -302,6 +303,18 @@ body .header a:link, .header a:visited {
 	float: inline-start;
 	color: var(--ember-accent);
 	hyphens: none;
+}
+
+/* The quotation mark before a cap hangs in the margin at the text's size, so the
+   letter stays flush with the column. Out of flow, ::first-letter passes it over. */
+.articleBody > p:has(.ember-cap-quote) { position: relative; }
+
+.articleBody > p:not(.ember-uncapped) .ember-cap-quote {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 100%;
+	color: var(--ember-accent);
+	font-weight: 800;
 }
 
 /* The opening aside the drop cap skips is a note about the article, not its

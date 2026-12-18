@@ -1,0 +1,23 @@
+# A Hacker News comment (through Miniflux, 2026-12-03) that opens with a number: no
+# drop cap.
+# Preview with: npx nnw-theme@2 render hn-number-opener
+
+byline = 'segmondy'
+date_long = 'December 3, 2026'
+date_medium = 'Dec 3, 2026'
+date_short = '12/3/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 3, 2026 at 11:03:17 AM'
+datetime_medium = 'Dec 3, 2026 at 11:03 AM'
+datetime_short = '12/3/26, 11:03 AM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=50750758'
+text_size_class = 'largeText'
+time_long = '11:03:17 AM PST'
+time_medium = '11:03:17 AM'
+time_short = '11:03 AM'
+title = '''New comment by segmondy in "How far behind are open-weight models?"'''
+body = '''
+<p>2 years ago, even the cloud models were miscounting letters in a word.   Today local models that are way behind are writing GPU kernel code and engaging in very long horizon tasks.  The race mindset in this case has a very strong reason for mattering.  If you are behind 6 months it&#39;s okay, when your competition gets RSI and you don&#39;t.  6 more months, you will behind 6 years.</p>
+'''
