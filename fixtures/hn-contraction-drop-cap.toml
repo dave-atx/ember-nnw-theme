@@ -1,0 +1,24 @@
+# A Hacker News comment (DavidPiper, from hnrss.org through Miniflux, 2026-12-16)
+# that opens with a contraction: the drop cap is the "I" of "I'm" alone, and the
+# apostrophe stays with the body text.
+# Preview with: npx nnw-theme@2 render hn-contraction-drop-cap
+
+byline = 'DavidPiper'
+date_long = 'December 16, 2026'
+date_medium = 'Dec 16, 2026'
+date_short = '12/16/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 16, 2026 at 2:30:25 PM'
+datetime_medium = 'Dec 16, 2026 at 2:30 PM'
+datetime_short = '12/16/26, 2:30 PM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=50927239'
+text_size_class = 'largeText'
+time_long = '2:30:25 PM PST'
+time_medium = '2:30:25 PM'
+time_short = '2:30 PM'
+title = '''New comment by DavidPiper in "The end of Anna's Archive"'''
+body = '''
+<p>I&#39;m reminded of David Graeber* talking about the informal, underground and sometimes illegal systems that spring up naturally in a society when the official and formal systems harm, under-serve, or simply exclude ordinary people. He argues that not only are these underground systems inevitable (as there will always be populations underserved by official social policy), but also necessary for a functional society as a whole.</p><p>If I was going to make a prediction for the next 5 years, I would say that if/as we see AI grow in prevalence, with more business, financial, social and legal double-standards like this, people will start reverting back to and building more of those informal networks.</p><p>The number of people here who feel strongly about Anna&#39;s Archive (despite likely being well-served by the status quo themselves) is itself evidence that people feel strongly the underground should continue alongside &#34;received society&#34;, as it were.</p><p>[*] In &#34;Debt: The First 5000 Years&#34; (possibly referencing Hernando de Soto?)</p>
+'''
