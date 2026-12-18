@@ -81,7 +81,8 @@ enclosures: Audio and video players and images from the article's enclosures.
 	Miniflux strips its class; then set any trailing "Credit: …" or "Source: …" apart
 	as span.ember-credit. Floated images are skipped: text beside them is copy.
 	Then mark an opening aside in parentheses p.ember-aside for the drop cap, and an
-	opening paragraph that starts with a symbol p.ember-uncapped to go without. Last,
+	opening paragraph that starts with a symbol p.ember-uncapped to go without, and
+	keep the apostrophe of an opening contraction ("I'm") out of the cap. Last,
 	mark a WordPress feed's "appeared first on" line p.ember-feed-credit to hide it,
 	and size a WordPress embed's card, hiding its plain link, once the card loads.
 -->
@@ -160,6 +161,12 @@ enclosures: Audio and video players and images from the article's enclosures.
 			continue;
 		}
 		if (/^[\p{P}\s]*[^\p{L}\p{N}\p{P}\s]/u.test(text)) paragraph.classList.add("ember-uncapped");
+		// ::first-letter takes the punctuation after the letter too, so "I'm" would cap
+		// "I'". It stops at the end of a text node: split the node after the letter.
+		const texts = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+		while (texts.nextNode() && !texts.currentNode.data.trim());
+		const letter = texts.currentNode.data?.match(/^[\p{P}\s]*\p{L}\p{M}*(?=['’]\p{L})/u);
+		if (letter) texts.currentNode.splitText(letter[0].length);
 		break;
 	}
 
