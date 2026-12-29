@@ -193,9 +193,11 @@ enclosures: Audio and video players and images from the article's enclosures.
 	// The paragraph that does start the article gets a cap only if it opens with a
 	// letter, quotation marks and brackets aside. A cap would blow a symbol ("℅", "→"),
 	// dash, or ellipsis up into a stray glyph, and split a number ("25 years") or a web
-	// address. Mark it p.ember-uncapped: the article gets no cap, as when it opens with
-	// a heading.
+	// address. It would strand the rest of a lowercase abbreviation ("e.g.", "I.e.") too;
+	// initials ("U.S.") keep theirs. Mark it p.ember-uncapped: the article gets no cap,
+	// as when it opens with a heading.
 	const opensWithLetter = /^[\p{Ps}\p{Pi}\p{Pf}"'¿¡\s]*(?!https?:|www\.)\p{L}/iu;
+	const opensWithAbbreviation = /^[\p{Ps}\p{Pi}\p{Pf}"'\s]*\p{L}\.\s?\p{Ll}/u;
 	for (const paragraph of article.querySelectorAll(":scope > p")) {
 		if (paragraph.matches(":empty, .ember-caption, .wp-caption-text")) continue;
 		const text = squash(paragraph.textContent);
@@ -204,7 +206,7 @@ enclosures: Audio and video players and images from the article's enclosures.
 			continue;
 		}
 		if (!text) break;
-		if (!opensWithLetter.test(text)) paragraph.classList.add("ember-uncapped");
+		if (!opensWithLetter.test(text) || opensWithAbbreviation.test(text)) paragraph.classList.add("ember-uncapped");
 		// Only a paragraph the stylesheet caps is display: flow-root, bar one after a
 		// floated figure, where a hung mark would land on the figure.
 		else if (getComputedStyle(paragraph).display === "flow-root") {

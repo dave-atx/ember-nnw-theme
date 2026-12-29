@@ -1,0 +1,23 @@
+# A Hacker News comment (through Miniflux, 2026-12-28) that opens with "e.g.": no drop
+# cap on its "e". Compare initials-drop-cap, where "U.S." keeps one.
+# Preview with: npx nnw-theme@2 render hn-abbreviation-opener
+
+byline = 'beloch'
+date_long = 'December 28, 2026'
+date_medium = 'Dec 28, 2026'
+date_short = '12/28/26'
+dateline_style = 'articleDateline'
+datetime_long = 'December 28, 2026 at 10:47:40 AM'
+datetime_medium = 'Dec 28, 2026 at 10:47 AM'
+datetime_short = '12/28/26, 10:47 AM'
+feed_link = 'https://news.ycombinator.com/bestcomments'
+feed_link_title = 'Hacker News: Best Comments'
+preferred_link = 'https://news.ycombinator.com/item?id=51092210'
+text_size_class = 'largeText'
+time_long = '10:47:40 AM PST'
+time_medium = '10:47:40 AM'
+time_short = '10:47 AM'
+title = '''New comment by beloch in "US launches airstrikes on Cuba"'''
+body = '''
+<p>e.g. Many don&#39;t seem to know that Cuba&#39;s <i>current</i> fuel crisis is the result of a U.S. blockade that&#39;s been going on since <a href="https://en.wikipedia.org/wiki/2026_United_States_fuel_blockade_on_Cuba" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">January</a>.</p><p>_________</p><hr/><ol><li><a href="https://en.wikipedia.org/wiki/2026_United_States_fuel_blockade_on_Cuba" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">https://en.wikipedia.org/wiki/2026_United_States_fuel_blocka...</a></li></ol><p></p>
+'''
